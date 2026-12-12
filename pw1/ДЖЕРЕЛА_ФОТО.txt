@@ -1,0 +1,4 @@
+Фотографії завантажуються з інтернету під час відкриття сторінок. Для перегляду потрібне підключення до мережі.
+Львів: https://commons.wikimedia.org/wiki/File:LvivOldTown1.jpg (CC BY-SA 4.0, Romankravchuk)
+Париж: https://unsplash.com/photos/eiffel-tower-paris
+Токіо: https://unsplash.com/
