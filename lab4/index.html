@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student card FORM</title>
+  <style>
+    body {font-family: "Times New Roman", serif; margin: 35px 55px; color: #111;}
+    main {max-width: 590px;}
+    h1 {font-size: 24px;} h2 {font-size: 21px; margin-top: 22px;}
+    fieldset {border: 1px solid #999; padding: 8px 12px 16px;}
+    .field {margin-bottom: 13px;} label {cursor: pointer;}
+    textarea {width: 90%; max-width: 100%;} footer {margin-top: 16px;}
+  </style>
+</head>
+<body>
+<main>
+  <header><h1>Student card FORM</h1></header>
+  <form action="#" method="post" enctype="multipart/form-data" onsubmit="event.preventDefault(); document.getElementById('status').textContent='Survey submitted (demo mode).';">
+    <section aria-labelledby="personal-heading">
+      <h2 id="personal-heading">Personal Information</h2>
+      <fieldset>
+        <legend>Provide your details</legend>
+        <div class="field"><label for="fullname">Full Name:</label> <input id="fullname" name="fullname" type="text" placeholder="Enter your full name" required minlength="2"></div>
+        <div class="field"><label for="email">Email:</label> <input id="email" name="email" type="email" placeholder="Enter your email" required></div>
+        <div class="field"><label for="password">Password:</label> <input id="password" name="password" type="password" placeholder="Enter a password" required minlength="6"></div>
+        <div class="field"><label for="age">Age:</label> <input id="age" name="age" type="number" min="1" max="120" style="width:60px" required></div>
+        <div class="field"><label for="dob">Date of Birth:</label> <input id="dob" name="dob" type="date" required></div>
+        <div class="field">Gender:<br>
+          <label><input type="radio" name="gender" value="male" required> Male</label><br>
+          <label><input type="radio" name="gender" value="female"> Female</label><br>
+          <label><input type="radio" name="gender" value="other"> Other</label>
+        </div>
+        <div class="field">Languages Known:<br>
+          <label><input type="checkbox" name="languages" value="english"> English</label><br>
+          <label><input type="checkbox" name="languages" value="spanish"> Spanish</label><br>
+          <label><input type="checkbox" name="languages" value="french"> French</label>
+        </div>
+        <div class="field"><label for="country">Country:</label>
+          <select id="country" name="country" required>
+            <option value="">Select your country</option><option value="ua">Ukraine</option><option value="pl">Poland</option><option value="fr">France</option><option value="us">United States</option><option value="other">Other</option>
+          </select>
+        </div>
+      </fieldset>
+    </section>
+    <section aria-labelledby="subjects-heading">
+      <h2 id="subjects-heading">College Subjects</h2>
+      <fieldset>
+        <legend>Select your subjects</legend>
+        <div class="field"><label for="subjects">Choose subjects:</label><br>
+          <select id="subjects" name="subjects" multiple size="5">
+            <option>Mathematics</option><option>Computer Science</option><option>Physics</option><option>Chemistry</option><option>English</option>
+          </select>
+        </div>
+        <div class="field"><label for="interest">Rate your interest in Computer Science:</label> <input id="interest" name="interest" type="range" min="0" max="100" value="65"></div>
+      </fieldset>
+    </section>
+    <section aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Skills Assessment</h2>
+      <fieldset>
+        <legend>Assess your skills</legend>
+        <div class="field"><label for="skills">Describe your skills:</label><br><textarea id="skills" name="skills" rows="5" cols="42" placeholder="List your skills here..."></textarea></div>
+        <div class="field"><label for="resume">Upload your resume:</label> <input id="resume" name="resume" type="file" accept=".pdf,.doc,.docx"></div>
+        <div class="field"><label for="color">Pick your favorite color:</label> <input id="color" name="color" type="color" value="#000000"></div>
+        <div class="field"><label for="studytime">Preferred study time:</label> <input id="studytime" name="studytime" type="time"></div>
+        <button type="submit">Submit Survey</button>
+        <p id="status" role="status" aria-live="polite"></p>
+      </fieldset>
+    </section>
+  </form>
+  <footer><p>© Student card by Nazar Kozeiev. All rights reserved.</p></footer>
+</main>
+</body>
+</html>
