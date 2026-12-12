@@ -1,0 +1,30 @@
+/* Лабораторна №5. Варіант 7 → група 3: header#featured_container. */
+:root { --blue:#123c78; --blue-dark:#092a59; --gold:#e6b45a; --ink:#19283c; --muted:#596779; --bg:#f2f5f9; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:Arial,Helvetica,sans-serif; line-height:1.55; }
+a { color:inherit; }
+.topbar { background:var(--blue-dark); color:white; display:flex; justify-content:space-between; gap:16px; padding:13px max(24px,calc((100% - 1140px)/2)); font-size:14px; }
+.topbar a { text-decoration:none; }
+.page { max-width:1188px; margin:0 auto; padding:42px 24px 64px; }
+header#featured_container { width:100%; padding:32px; margin:0 0 42px; border:1px solid #dce3ed; border-top:5px solid var(--gold); background:#fff; box-shadow:0 12px 32px rgba(18,60,120,.08); }
+header#featured_container .section-heading { display:flex; justify-content:space-between; align-items:end; gap:18px; margin-bottom:28px; padding-bottom:17px; border-bottom:1px solid #dce3ed; }
+header#featured_container .eyebrow { font-size:12px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#6a7584; }
+header#featured_container h1 { margin:7px 0 0; font-family:Georgia,'Times New Roman',serif; font-size:36px; line-height:1.2; color:var(--blue-dark); }
+header#featured_container .all-news { color:var(--blue); font-size:14px; font-weight:700; text-decoration:none; white-space:nowrap; }
+header#featured_container .featured-grid { display:grid; grid-template-columns:1.35fr 1fr 1fr; gap:18px; }
+header#featured_container .feature { border:1px solid #e1e6ed; background:#fff; overflow:hidden; }
+header#featured_container .visual { height:154px; display:grid; place-items:center; font-size:52px; }
+header#featured_container .visual-main { background:linear-gradient(130deg,#092a59,#3166a2); color:white; font-family:Georgia,serif; font-size:68px; font-weight:bold; }
+header#featured_container .visual-study { background:linear-gradient(130deg,#d8e5f6,#a7c1df); }
+header#featured_container .visual-science { background:linear-gradient(130deg,#e7edf6,#b5cce5); }
+header#featured_container .copy { padding:19px; }
+header#featured_container .tag { font-size:11px; font-weight:700; color:var(--blue); text-transform:uppercase; letter-spacing:1px; }
+header#featured_container h2 { font-family:Georgia,'Times New Roman',serif; color:var(--blue-dark); font-size:20px; line-height:1.3; margin:9px 0; }
+header#featured_container p { color:var(--muted); font-size:14px; margin:0 0 13px; }
+header#featured_container .copy a { font-weight:700; font-size:13px; color:var(--blue); }
+.explanation { background:#fff; padding:28px 32px; border:1px solid #dce3ed; }
+.explanation h2 { margin-top:0; color:var(--blue-dark); }
+.box-model { max-width:410px; margin:24px auto 0; text-align:center; font-size:13px; }
+.margin { background:#f7e2bc; padding:16px; }.border { background:#e9bd9b; padding:16px; }.padding { background:#cde8c8; padding:16px; }.content { background:#b7d8ed; padding:20px; font-weight:700; }
+footer { padding:22px; text-align:center; background:var(--blue-dark); color:#fff; font-size:13px; }
+@media(max-width:760px){.topbar{flex-direction:column;padding:14px 20px}.page{padding:20px 12px}header#featured_container{padding:20px}header#featured_container .featured-grid{grid-template-columns:1fr}header#featured_container .section-heading{align-items:start;flex-direction:column}header#featured_container h1{font-size:28px}}
