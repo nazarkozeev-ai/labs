@@ -1,3 +1,1 @@
-Лабораторна №9. Скопіюйте папку lab9 до кореня репозиторію labs.
-Додайте у наявний labs/index.html посилання: <a href="lab9/index.html">Лабораторна №9</a>
-Перевірте lab9/index.html та консоль F12. Створіть гілку lab9, commit, PR і merge у main.
+Практична робота №4, варіант 1. Завантажте папку pw4 у корінь репозиторію labs. У головний labs/index.html додайте посилання href="pw4/index.html". Створіть гілку pw4, commit, pull request та merge у main. Після публікації перевірте Netlify.
