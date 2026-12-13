@@ -1,0 +1,59 @@
+@use "sass:map";
+$primary-color: #173760;
+$secondary-color: #3175b9;
+$text-color: #253449;
+$font-size-base: 16px;
+$font-size-large: 28px;
+$font-size-small: 14px;
+$breakpoints: (mobile: 576px, tablet: 768px, desktop: 1024px);
+@mixin respond-to($breakpoint) {
+  @if map.has-key($breakpoints, $breakpoint) {
+    @media (min-width: map.get($breakpoints, $breakpoint)) { @content; }
+  }
+}
+/* Стилі лабораторної №6 збережені нижче як базовий CSS. */
+/* Лабораторна №6: float, багатоколонковий макет, position, z-index */
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: #262626; font: 14px Arial, sans-serif; }
+.site-header { background: #285b2b; color: #fff; text-align: center; padding: 13px 15px; }
+.site-header h1 { margin: 0; font-size: 23px; }
+.wrapper { max-width: 1080px; margin: 0 auto; background: #fff; }
+section { padding: 9px 7px 13px; border-bottom: 1px solid #ddd; }
+h2 { font-size: 16px; margin: 0 0 9px; }
+p { margin: 0 0 12px; line-height: 1.4; text-align: justify; }
+.float-left { float: left; width: 155px; height: 155px; margin: 0 12px 8px 0; object-fit: cover; }
+.float-left.small { width: 145px; height: 145px; }
+.clear { clear: both; }
+.columns { column-count: 4; column-gap: 22px; column-rule: 1px solid #e3e3e3; }
+.columns p { break-inside: avoid; }
+#openModal, .email-row button { background: #48aa48; border: 0; color: #fff; padding: 8px 14px; cursor: pointer; }
+#openModal:hover, .email-row button:hover { background: #318b31; }
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,.52); z-index: 1000; display: flex; align-items: flex-start; justify-content: center; padding-top: 26vh; }
+.overlay[hidden] { display: none; }
+.modal { position: relative; background: white; width: min(550px,calc(100% - 30px)); min-height: 270px; padding: 14px 20px; text-align: center; box-shadow: 0 8px 25px #2226; z-index: 1001; }
+.modal label { display: block; font-size: 13px; margin-bottom: 8px; }
+.email-row { display: flex; gap: 6px; }
+.email-row input { flex: 1; min-width: 0; padding: 7px; border: 1px solid #777; }
+.close { position: absolute; top: 2px; right: 8px; border: 0; background: transparent; font-size: 25px; cursor: pointer; }
+.status { margin-top: 12px; color: #285b2b; text-align: center; }
+@media (max-width: 760px) { .columns { column-count: 2; } .wrapper { padding: 0 8px; } }
+@media (max-width: 480px) { .columns { column-count: 1; } .float-left { width: 115px; height: 115px; } .site-header h1 { font-size: 19px; } }
+
+body { color: $text-color; font-size: $font-size-base; }
+.site-header { background: $primary-color; }
+.scss-demo {
+  padding: 24px 0;
+  h2 { color: $primary-color; font-size: $font-size-large; }
+  .feature-grid {
+    display: grid; grid-template-columns: 1fr; gap: 14px;
+    @include respond-to(mobile) { grid-template-columns: repeat(2, 1fr); }
+    @include respond-to(tablet) { grid-template-columns: repeat(3, 1fr); }
+    @include respond-to(desktop) { grid-template-columns: repeat(4, 1fr); }
+  }
+  .feature {
+    padding: 20px; border-left: 5px solid $secondary-color;
+    border-radius: 12px; background: #eef5fc; font-size: $font-size-small;
+    transition: transform .2s ease, box-shadow .2s ease;
+    &:hover { transform: translateY(-4px); box-shadow: 0 8px 20px #17376025; }
+  }
+}
