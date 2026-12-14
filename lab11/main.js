@@ -1,100 +1,44 @@
- "use strict";
-
-const output = document.getElementById("output");
-
-function show(text) {
-  output.textContent = text;
-  console.log(text);
+"use strict";
+// Варіант 1: функції та функціональні вирази
+function calculateSum(n) {
+  if (!Number.isInteger(n) || n < 0) throw new Error("n має бути невід’ємним цілим числом");
+  return n * (n + 1) / 2;
 }
-
-function readPositiveInteger(question) {
-  const raw = prompt(question);
-  if (raw === null) return null;
-  const n = Number(raw.trim());
-  if (!Number.isInteger(n) || n < 1 || n > 30) {
-    alert("Введіть ціле число від 1 до 30.");
-    return null;
-  }
-  return n;
-}
-
-// Завдання 1. Симетричний ромб із цифр: 1, 121, 12321...
-function diamond(n) {
-  const lines = [];
-  for (let row = 1; row <= 2 * n - 1; row++) {
-    const level = row <= n ? row : 2 * n - row;
-    let digits = "";
-    for (let j = 1; j <= level; j++) digits += String(j % 10);
-    for (let j = level - 1; j >= 1; j--) digits += String(j % 10);
-    lines.push(" ".repeat(n - level) + digits);
-  }
-  return lines.join("\n");
-}
-function task1() {
-  const n = readPositiveInteger("Введіть розмір ромба n (1–30):");
-  if (n === null) return;
-  show("Ромб для n = " + n + ":\n" + diamond(n));
-}
-
-// Завдання 2. Приклад ряду 1 + 1/2 + ... + 1/n.
-// Формула ряду відсутня у наданому тексті методичних матеріалів.
+const multiply = function(a, b) { return a * b; };
+const power = (a, b) => a ** b;
+// Сума 1 + 1/2 + ... + 1/n (гармонічний ряд).
 function harmonicSeries(n) {
-  let sum = 0;
-  const terms = [];
-  for (let i = 1; i <= n; i++) {
-    terms.push(i === 1 ? "1" : "1/" + i);
-    sum += 1 / i;
+  if (!Number.isInteger(n) || n < 0) throw new Error("n має бути невід’ємним цілим числом");
+  if (n === 0) return 0;
+  return 1 / n + harmonicSeries(n - 1);
+}
+function createMultiplier(multiplier) {
+  return function(value) { return multiplier * value; };
+}
+function processSet(set, callback) {
+  if (!(set instanceof Set) || typeof callback !== "function") throw new TypeError("Очікується Set і функція");
+  const results = [];
+  for (const item of set) results.push(callback(item));
+  return results;
+}
+function runTask(id) {
+  let result;
+  switch (id) {
+    case 1: result = `calculateSum(10) = ${calculateSum(10)}`; break;
+    case 2: result = `multiply(6, 7) = ${multiply(6, 7)}`; break;
+    case 3: result = `power(2, 5) = ${power(2, 5)}`; break;
+    case 4: result = `harmonicSeries(5) = ${harmonicSeries(5).toFixed(6)}`; break;
+    case 5: result = `createMultiplier(3)(8) = ${createMultiplier(3)(8)}`; break;
+    case 6: result = `processSet(new Set([1,2,3]), x => x*x) = ${processSet(new Set([1,2,3]), x => x*x).join(", ")}`; break;
+    default: throw new Error("Невідоме завдання");
   }
-  return { text: terms.join(" + "), sum };
+  console.log(result);
+  if (typeof document !== "undefined") document.getElementById("output").textContent = result;
+  return result;
 }
-function task2() {
-  const n = readPositiveInteger("Введіть кількість членів ряду n (1–30):");
-  if (n === null) return;
-  const result = harmonicSeries(n);
-  show("Ряд: " + result.text + "\nСума: " + result.sum.toFixed(6));
+if (typeof document !== "undefined") {
+  document.querySelectorAll("button[data-task]").forEach(button =>
+    button.addEventListener("click", () => runTask(Number(button.dataset.task))));
+  document.getElementById("output").textContent = "Оберіть завдання для запуску";
 }
-
-// Завдання 3. Гра з випадковим цілим числом від 1 до 20.
-function task3() {
-  const secret = Math.floor(Math.random() * 20) + 1;
-  let attempts = 0;
-  while (true) {
-    const raw = prompt("Вгадайте число від 1 до 20 (Скасувати — вихід):");
-    if (raw === null) {
-      show("Гру завершено. Кількість спроб: " + attempts);
-      return;
-    }
-    const guess = Number(raw.trim());
-    if (!Number.isInteger(guess) || guess < 1 || guess > 20) {
-      alert("Введіть ціле число від 1 до 20.");
-      continue;
-    }
-    attempts++;
-    if (guess === secret) {
-      const message = "Правильно! Число: " + secret + ". Спроб: " + attempts;
-      alert(message);
-      show(message);
-      break;
-    }
-    alert(guess < secret ? "Загадане число більше." : "Загадане число менше.");
-  }
-}
-
-// Демонстрація do-while і switch, які також розглядаються у темі.
-function demoOperators() {
-  let i = 1, text = "do-while: ";
-  do { text += i + (i < 3 ? ", " : ""); i++; } while (i <= 3);
-  const action = "for";
-  switch (action) {
-    case "for": text += "\nswitch: вибрано цикл for"; break;
-    default: text += "\nswitch: інша команда";
-  }
-  show(text);
-}
-document.getElementById("task1").addEventListener("click", task1);
-document.getElementById("task2").addEventListener("click", task2);
-document.getElementById("task3").addEventListener("click", task3);
-document.getElementById("demo").addEventListener("click", demoOperators);
-
-// Результат при першому відкритті сторінки.
-show("Лабораторна робота №10. Варіант 1.\nОберіть завдання.");
+if (typeof module !== "undefined") module.exports = { calculateSum, multiply, power, harmonicSeries, createMultiplier, processSet, runTask };
